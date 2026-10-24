@@ -3,7 +3,7 @@
 <div align="center">
   <a href="https://git.io/typing-svg">
     <img
-      src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&pause=1000&color=00599C&center=true&vCenter=true&width=650&lines=Hi%2C+nice+to+see+you!;Hai%2C+senang+bertemu+denganmu!;%C2%A1Hola%2C+encantado+de+verte!;%E4%BD%A0%E5%A5%BD%EF%BC%8C%E5%BE%88%E9%AB%98%E5%85%B4%E8%A7%81%E5%88%B0%E4%BD%A0%EF%BC%81;Bonjour%2C+ravi+de+te+voir!"
+      src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&pause=1000&color=00599C&center=true&vCenter=true&width=650&lines=Hi%2C+nice+to+see+you!"
       alt="Typing SVG"
     />
   </a>

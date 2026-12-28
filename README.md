@@ -1,87 +1,123 @@
 <div align="center">
-  
+
+<picture><img src="./assets/hero.svg" width="850" alt="Terminal session: Atiqah Zahra Pramudya, Computer Science student, Indonesia. Speaks English and Bahasa Indonesia. A five-card hand spells TIQDY." /></picture>
+
+<a href="https://github.com/tiqdy"><img src="./assets/link-github.svg" width="190" alt="GitHub" /></a>
+<a href="https://www.linkedin.com/in/atiqah-zahra-pramudya-442a61325"><img src="./assets/link-linkedin.svg" width="190" alt="LinkedIn" /></a>
+<a href="https://instagram.com/atiqahpramudya"><img src="./assets/link-instagram.svg" width="190" alt="Instagram" /></a>
+<a href="mailto:atiqahpramudya@gmail.com"><img src="./assets/link-email.svg" width="190" alt="Email" /></a>
+
+</div>
+
+## `$ ls ./projects`
+
+Three cards, face down. Click one to flip it.
+
+<table align="center">
+<tr>
+<td valign="top" align="center">
+<details>
+<summary><b>flip ♠</b><br/><picture><img src="./assets/deck-spade.svg" width="230" alt="Face-down card: SecureRAG" /></picture></summary>
+<picture><img src="./assets/securerag.svg" width="230" alt="SecureRAG: a two-agent RAG that defends against indirect prompt injection. Thesis project." /></picture>
+</details>
+</td>
+<td valign="top" align="center">
+<details>
+<summary><b>flip ♥</b><br/><picture><img src="./assets/deck-heart.svg" width="230" alt="Face-down card: ResQBlood" /></picture></summary>
+<picture><img src="./assets/resqblood.svg" width="230" alt="ResQBlood: matches blood donors with the people who need them. React, Vite, Supabase." /></picture>
+</details>
+</td>
+<td valign="top" align="center">
+<details>
+<summary><b>flip ♦</b><br/><picture><img src="./assets/deck-diamond.svg" width="230" alt="Face-down card: Travellary" /></picture></summary>
+<picture><img src="./assets/travellary.svg" width="230" alt="Travellary: mobile-first travel planner with AI itineraries. React, Tailwind, Supabase, OpenAI, Google Maps." /></picture>
+</details>
+</td>
+</tr>
+</table>
+
+## `$ cat skills.deck`
+
 <div align="center">
-  <a href="https://git.io/typing-svg">
-    <img
-      src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&pause=1000&color=00599C&center=true&vCenter=true&width=650&lines=Hi%2C+nice+to+see+you!"
-      alt="Typing SVG"
-    />
-  </a>
-</div>
 
-### I'm Atiqah Zahra Pramudya!
-
-Computer Science Student
-<br/>
-📍 **Indonesia**
-<br/>
-
-<a href="https://github.com/tiqdy">
-  <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-<a href="https://instagram.com/atiqahpramudya">
-  <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
-</a>
-<a href="https://www.linkedin.com/in/atiqah-zahra-pramudya-442a61325">
-  <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-</a>
-<a href="mailto:atiqahpramudya@gmail.com">
-  <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-</a>
-<br/>
-
-<br/>
-<p align="center">
-  <img 
-    src="https://komarev.com/ghpvc/?username=tiqdy&label=Profile%20Views&color=0e75b6&style=flat"
-    alt="Profile Views"
-  />
-</p>
-
-<h3 align="center" style="display:flex; align-items:center; justify-content:center; gap:10px;">
-  <img 
-    src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3amZzMHViZDcyajhwNThxamFoaWNzZms2cHczMGZkZTd4cDk2N2FuZSZlcD12MV9zdGlja2Vyc19yZWxhdGVkJmN0PXM/0luWy8p6oKImZt41tz/giphy.gif"
-    width="32"
-    alt="Language GIF"
-  />
-  <span><b>Spoken Languages</b></span>
-</h3>
-
-<p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/2560px-Flag_of_the_United_Kingdom_%281-2%29.svg.png" height="28" style="vertical-align:top; border-radius:3px;" />
-  <img src="https://img.shields.io/badge/English-00599C?style=for-the-badge" />
-  &nbsp; &nbsp;
-  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr5r930wptw0FXfO725EXHEcPLA9qh_1d9BA&s" height="28" style="vertical-align:top; border-radius:3px;" />
-  <img src="https://img.shields.io/badge/Indonesia-D00000?style=for-the-badge" />
-</p>
+<picture><img src="./assets/suit-spade.svg" width="190" alt="Languages: C, C++, Python, Java" /></picture>
+<picture><img src="./assets/suit-heart.svg" width="190" alt="Web: HTML5, CSS3, JavaScript, TypeScript" /></picture>
+<picture><img src="./assets/suit-diamond.svg" width="190" alt="Data and network: SQL, Cisco" /></picture>
+<picture><img src="./assets/suit-club.svg" width="190" alt="Frameworks: React, Vite, Tailwind, Supabase" /></picture>
 
 </div>
 
----
+## `$ ./higher-or-lower`
 
-<h3>
-  🛠️ Languages & Tools
-</h3>
+Get three right to beat the dealer.
 
-<div align="left">
+<picture><img src="./assets/play-7.svg" width="110" alt="7 of spades" /></picture>
 
-<img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" />
-<img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" />
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
+**Round 1.** The dealer shows a 7. What comes next?
 
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+<details>
+<summary><code>[h] higher</code></summary>
+<br/>
+<picture><img src="./assets/play-j.svg" width="110" alt="Jack of hearts" /></picture>
 
-<img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" />
-<img src="https://img.shields.io/badge/Cisco-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white" />
+**Jack. You got it.** Round 2: higher or lower than a jack?
 
-</div>
+<blockquote>
+<details>
+<summary><code>[h] higher</code></summary>
+<br/>
+<picture><img src="./assets/play-4.svg" width="110" alt="4 of clubs" /></picture>
+
+`Segmentation fault (core dumped)` It was a 4. Close this and try again, I won't tell.
+</details>
+<details>
+<summary><code>[l] lower</code></summary>
+<br/>
+<picture><img src="./assets/play-4.svg" width="110" alt="4 of clubs" /></picture>
+
+**Four. Two for two.** Last round: higher or lower than a 4?
+
+<blockquote>
+<details>
+<summary><code>[h] higher</code></summary>
+<br/>
+<picture><img src="./assets/play-k.svg" width="110" alt="King of diamonds" /></picture>
+
+```console
+$ echo $?
+0
+$ ./claim-prize
+You beat the dealer. Prize: one free conversation.
+```
+
+<a href="mailto:atiqahpramudya@gmail.com?subject=I%20beat%20the%20dealer"><b>Claim it by email</b></a>
+</details>
+<details>
+<summary><code>[l] lower</code></summary>
+<br/>
+<picture><img src="./assets/play-k.svg" width="110" alt="King of diamonds" /></picture>
+
+`Killed: 9` It was a king. So close.
+</details>
+</blockquote>
+</details>
+</blockquote>
+</details>
+
+<details>
+<summary><code>[l] lower</code></summary>
+<br/>
+<picture><img src="./assets/play-j.svg" width="110" alt="Jack of hearts" /></picture>
+
+`Permission denied` It was a jack. The house wins this one.
+</details>
 
 <br/>
 
-<div align="right">
-  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTBtNmNwdTR2d2cxMTYxZWQ1c284N2xnZmhuaHd6YjNuOGlmaDYydCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/Vtty3pr6C0sWKUdlQn/giphy.gif" width="100">
+<div align="center">
+
+<picture><img src="https://komarev.com/ghpvc/?username=tiqdy&label=hands%20dealt&color=00599C&style=flat-square" alt="Profile views" /></picture>
+
+<code>$ exit</code>
+
 </div>

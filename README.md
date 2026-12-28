@@ -13,10 +13,10 @@
 
 <div align="center">
 
-<a href="https://tiqdy.github.io/tiqdy/skills.html"><img src="./assets/suit-spade.svg" width="190" alt="Languages: Python, Java, C, R, JavaScript, TypeScript" /></a>
-<a href="https://tiqdy.github.io/tiqdy/skills.html"><img src="./assets/suit-heart.svg" width="190" alt="Web and design: HTML5, CSS, Figma, Vercel" /></a>
-<a href="https://tiqdy.github.io/tiqdy/skills.html"><img src="./assets/suit-diamond.svg" width="190" alt="Data: MySQL, PostgreSQL, MongoDB, Supabase, Tableau, Power BI, QGIS" /></a>
-<a href="https://tiqdy.github.io/tiqdy/skills.html"><img src="./assets/suit-club.svg" width="190" alt="Systems: Linux, Docker, Git, GitHub, Cisco" /></a>
+<a href="https://tiqdy.github.io/tiqdy/poker.html"><img src="./assets/suit-spade.svg" width="190" alt="Languages: Python, Java, C, R, JavaScript, TypeScript" /></a>
+<a href="https://tiqdy.github.io/tiqdy/poker.html"><img src="./assets/suit-heart.svg" width="190" alt="Web and design: HTML, CSS, Figma, Vercel" /></a>
+<a href="https://tiqdy.github.io/tiqdy/poker.html"><img src="./assets/suit-diamond.svg" width="190" alt="Data: MySQL, PostgreSQL, MongoDB, Supabase, Tableau, Power BI, QGIS" /></a>
+<a href="https://tiqdy.github.io/tiqdy/poker.html"><img src="./assets/suit-club.svg" width="190" alt="Systems: Linux, Docker, Git, GitHub, Cisco" /></a>
 
 </div>
 

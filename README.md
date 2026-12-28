@@ -11,8 +11,6 @@
 
 ## `$ cat skills.deck`
 
-Click a card to pick it up and spin it.
-
 <div align="center">
 
 <a href="https://tiqdy.github.io/tiqdy/skills.html"><img src="./assets/suit-spade.svg" width="190" alt="Languages: Python, Java, C, R, JavaScript, TypeScript" /></a>
@@ -23,8 +21,6 @@ Click a card to pick it up and spin it.
 </div>
 
 ## `$ ./dodge-the-deck`
-
-You're the cursor. Collect every bit before the four suits catch you, and grab `sudo` to send them back to the deck.
 
 <div align="center">
 

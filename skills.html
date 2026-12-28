@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiqa's skill deck</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#0a101d;color:#e4ecff;font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:28px 16px;overflow-x:hidden}
+h1{font-size:22px;margin:0;text-align:center}p{margin:4px 0 0;text-align:center;color:#9fb0d6}
+#deck{display:grid;grid-template-columns:repeat(4,220px);gap:28px}
+@media(max-width:1020px){#deck{grid-template-columns:repeat(2,220px)}}
+@media(max-width:500px){#deck{grid-template-columns:220px}}
+.slot{perspective:1000px;height:340px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;border-radius:16px}
+.slot:active{cursor:grabbing}.slot:focus-visible{outline:3px solid #4da3ff;outline-offset:8px}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;pointer-events:none}
+.face{position:absolute;inset:0;border-radius:16px;background:#f7f4ec;color:#12203c;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:2px solid #b9b6aa}
+.red .front,.red .seal{color:#cf2e48}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.front h2{position:absolute;top:18px;left:52px;right:10px;margin:0;font-size:17px;text-align:center}
+.front ul{list-style:none;margin:20px 0 0;padding:0;text-align:center;font-size:19px;font-weight:700;color:#12203c;line-height:1.6}
+.pip{position:absolute;top:12px;left:16px;font-size:28px;font-weight:700;line-height:1;text-align:center}
+.pip.b{top:auto;left:auto;bottom:12px;right:16px;transform:rotate(180deg)}
+.back{transform:rotateY(180deg);padding:11px}
+.back div{height:100%;border-radius:8px;background:#00599c;color:#7fbdf0;overflow:hidden;font-weight:700;font-size:16px;line-height:30px;text-align:center;word-spacing:6px}
+.seal{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;background:#f7f4ec;font-size:58px;line-height:88px;text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center}a{color:#9fc9ff}
+</style>
+</head>
+<body>
+<header><h1>$ cat skills.deck</h1><p>Drag a card to spin it. Tap to flip.</p></header>
+<main id="deck"></main>
+<nav><a href="./">play dodge-the-deck</a><a href="https://github.com/tiqdy">back to github.com/tiqdy</a></nav>
+<script>
+const CARDS=[['♠','languages',['Python','Java','C','R','JavaScript','TypeScript']],['♥','web + design',['HTML5','CSS','Figma','Vercel']],['♦','data',['MySQL','PostgreSQL','MongoDB','Supabase','Tableau','Power BI','QGIS']],['♣','systems',['Linux','Docker','Git','GitHub','Cisco']]];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,deck=document.getElementById('deck');
+const C=CARDS.map(([s,t,l],i)=>{
+  const e=document.createElement('div'),v=s+'\uFE0E';e.className='slot'+(i===1||i===2?' red':'');e.tabIndex=0;e.setAttribute('role','group');e.setAttribute('aria-label',t+': '+l.join(', ')+'. Arrow keys spin, Enter flips.');
+  e.innerHTML=`<div class="card"><div class="face front"><span class="pip">A<br>${v}</span><h2>${t}</h2><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><span class="pip b">A<br>${v}</span></div><div class="face back"><div>${'&gt;_ '.repeat(80)}</div><span class="seal">${v}</span></div></div>`;
+  deck.append(e);const c={el:e.firstChild,y:calm?0:-180,x:0,vy:0,ty:0,wait:calm?0:.2+i*.15,drag:null};
+  const flip=()=>{c.ty=(Math.round(c.ty/180)+1)*180;c.vy=0};
+  e.addEventListener('pointerdown',p=>{if(p.button)return;c.drag={x:p.clientX,y:p.clientY,m:0,t:performance.now()};c.vy=0;c.wait=0;e.setPointerCapture(p.pointerId)});
+  e.addEventListener('pointermove',p=>{const d=c.drag;if(!d)return;const dx=p.clientX-d.x,dy=p.clientY-d.y,n=performance.now(),dt=Math.max(8,n-d.t)/1000;d.m+=Math.abs(dx)+Math.abs(dy);c.y+=dx*.8;c.x=Math.max(-50,Math.min(50,c.x-dy*.5));c.vy=c.vy*.6+dx*.8/dt*.4;d.x=p.clientX;d.y=p.clientY;d.t=n});
+  const up=p=>{const d=c.drag;if(!d)return;c.drag=null;if(p.type==='pointerup'&&d.m<6)return flip();if(performance.now()-d.t>90)c.vy=0;c.vy=Math.max(-1600,Math.min(1600,c.vy));c.ty=Math.round((c.y+c.vy*.35)/180)*180};
+  e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);
+  e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();flip()}else if(k.key==='ArrowRight'||k.key==='ArrowLeft'){k.preventDefault();c.ty+=k.key==='ArrowRight'?180:-180}});
+  return c});
+let last=performance.now();
+requestAnimationFrame(function f(n){const dt=Math.min(.05,(n-last)/1000);last=n;
+  for(const c of C){if(c.wait>0)c.wait-=dt;else if(!c.drag){const k=1-Math.exp(-dt*(calm?60:6));c.y+=(c.ty-c.y)*k;c.x-=c.x*k}
+    c.el.style.transform=`rotateX(${c.x}deg) rotateY(${c.y}deg)`}
+  requestAnimationFrame(f)});
+</script>
+</body>
+</html>

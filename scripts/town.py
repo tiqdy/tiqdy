@@ -1,14 +1,13 @@
-"""Draws one town per year (assets/town-2026.svg ...) and lists the years in README.md.
-
-Each plot of land is one day, with taller buildings on busier days.
+"""Draws assets/town.svg: one plot of land per day, taller buildings on busier days.
 
 Runs daily in GitHub Actions (.github/workflows/town.yml). Standard library only.
   GITHUB_TOKEN=... python scripts/town.py            real contribution data
   python scripts/town.py --counts days.json          {"2026-01-31": 3, ...} for a local preview
 """
-import calendar, datetime as dt, glob, json, math, os, re, sys, urllib.request, zlib
+import calendar, datetime as dt, json, math, os, sys, urllib.request, zlib
 
 USER = os.environ.get("TOWN_USER", "tiqdy")
+OUT = "assets/town.svg"
 W, H = 850, 610
 HW, HH = 13.2, 6.6            # half width and half height of one plot
 GAP = 1.9                     # road width, in plots
@@ -125,15 +124,21 @@ def text(x, y, t, size, fill, weight=400, anchor="start"):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{t}</text>'
 
 
-def draw(days, today, unit, which):
-    months = [(which, m) for m in range(1, 13)]
-    year = {d: c for d, c in days.items() if d[:4] == str(which) and dt.date.fromisoformat(d) <= today and c}
+def draw(days, today, unit, since):
+    months = []
+    y, m = today.year, today.month
+    for _ in range(12):
+        months.append((y, m))
+        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+    months.reverse()
+    first = dt.date(*months[0], 1)
+    year = {d: c for d, c in days.items() if first <= dt.date.fromisoformat(d) <= today and c}
     top = max(year.values(), default=1)
     ranked = sorted(year.values())
     cut = [ranked[min(len(ranked) - 1, int(len(ranked) * q))] for q in (.4, .7, .9)] if ranked else [1, 2, 3]
 
     def level(n):
-        return 4 if n == top and top > 2 else 1 + sum(n > c for c in cut)   # the busiest day is always a tower
+        return 1 + sum(n > c for c in cut)
 
     cols, rows = 4 * 7 + 5 * GAP, 3 * 6 + 4 * GAP
     global OX, OY
@@ -178,54 +183,34 @@ def draw(days, today, unit, which):
         scene.append((y, -1, f'<g transform="translate(0 0)"><g class="c{k}" style="transform:translate({rest * HW:.0f}px,{rest * HH:.0f}px)">{art}</g></g>'))
     scene.sort(key=lambda s: (s[0], s[1]))
 
-    total, count, streak = sum(days.values()), sum(year.values()), longest_streak(year)
+    total, last12, streak = sum(days.values()), sum(year.values()), longest_streak(days)
     busiest = max(year, key=lambda d: (year[d], d), default=None)
-    label = f"{count} {unit} in {which}. Longest streak: {streak} day{'' if streak == 1 else 's'}. {total} {unit} in total."
+    label = f"{total} {unit} {since}, {last12} in the last 12 months. Longest streak: {streak} days."
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}" font-family="{FONT}"><title>{label}</title>',
          "<style>@keyframes up{from{transform:translateY(16px);opacity:0}}.b{animation:up .5s ease-out both}@keyframes tw{50%{opacity:.25}}.t1{animation:tw 3.1s infinite}.t2{animation:tw 4.7s 1s infinite}" + "".join(cars)
          + "@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>",
          f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="#0d1424" stroke="#2a3a60" stroke-width="2"/>',
-         text(28, 66, f"{count:,}", 46, "#ffffff", 700), text(28, 92, f"{unit} in {which}", 16, "#9fc9ff"),
-         text(W - 28, 48, f"{total:,} in total", 16, "#e4ecff", 700, "end"),
+         text(28, 66, f"{total:,}", 46, "#ffffff", 700), text(28, 92, f"{unit} {since}", 16, "#9fc9ff"),
+         text(W - 28, 48, f"{last12:,} in the last 12 months", 16, "#e4ecff", 700, "end"),
          text(W - 28, 72, f"longest streak: {streak} day{'s' if streak != 1 else ''}", 16, "#ffd27a", 400, "end")]
     if busiest:
         b = dt.date.fromisoformat(busiest)
         s.append(text(W - 28, 96, f"busiest day: {b.day} {calendar.month_abbr[b.month]} ({year[busiest]})", 16, "#8fe0b8", 400, "end"))
     s += [ground] + [x[2] for x in scene]
     s += [text(28, H - 48, "one plot = one day", 14, "#a9b9de"), text(28, H - 26, "taller = busier", 14, "#a9b9de"),
-          text(W - 28, H - 26, f"updated {today.day} {calendar.month_abbr[today.month]} {today.year}", 14, "#a9b9de", 400, "end") if which == today.year else "", "</svg>"]
-    with open(f"assets/town-{which}.svg", "w", encoding="utf-8", newline="\n") as f:
+          text(W - 28, H - 26, f"updated {today.day} {calendar.month_abbr[today.month]} {today.year}", 14, "#a9b9de", 400, "end"), "</svg>"]
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("".join(s))
     print(label)
-    return count, label
-
-
-def build(days, today, unit):
-    years = sorted({int(d[:4]) for d, c in days.items() if c} | {today.year}, reverse=True)
-    os.makedirs("assets", exist_ok=True)
-    for old in glob.glob("assets/town*.svg"):
-        os.remove(old)
-    made = {y: draw(days, today, unit, y) for y in years}
-    shown = next((y for y in years if made[y][0]), years[0])      # newest year with activity starts open
-    block = "Pick a year to visit its town.\n\n"
-    for y in years:
-        count, label = made[y]
-        block += (f"<details{' open' if y == shown else ''}>\n<summary><b>{y}</b> ({count:,} {unit})</summary>\n<br/>\n<div align=\"center\">\n"
-                  f'<picture><img src="./assets/town-{y}.svg" width="850" alt="3D town for {y}. {label}" /></picture>\n</div>\n</details>\n\n')
-    with open("README.md", encoding="utf-8", newline="") as f:
-        text_in = f.read()
-    nl = "\r\n" if "\r\n" in text_in else "\n"
-    out, n = re.subn(r"(<!-- town:start -->).*?(<!-- town:end -->)", lambda m: m[1] + ("\n\n" + block).replace("\n", nl) + m[2], text_in, flags=re.S)
-    if n != 1:
-        sys.exit("README.md needs one <!-- town:start --> and <!-- town:end --> pair")
-    with open("README.md", "w", encoding="utf-8", newline="") as f:
-        f.write(out)
 
 
 if __name__ == "__main__":
     now = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=7)).date()   # Jakarta date
     if "--counts" in sys.argv:
         with open(sys.argv[sys.argv.index("--counts") + 1]) as f:
-            build(json.load(f), now, "commits")
+            data = json.load(f)
+        draw(data, now, "commits", "in public repos")
     else:
-        build(fetch(), now, "contributions")
+        data = fetch()
+        draw(data, now, "contributions", f"since {min(data)[:4]}" if data else "so far")

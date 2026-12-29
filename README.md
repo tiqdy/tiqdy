@@ -22,27 +22,11 @@
 
 ## `$ ./contribution-town`
 
-<!-- town:start -->
-
-Pick a year to visit its town.
-
-<details open>
-<summary><b>2026</b> (39 contributions)</summary>
-<br/>
 <div align="center">
-<picture><img src="./assets/town-2026.svg" width="850" alt="3D town for 2026. 39 contributions in 2026. Longest streak: 3 days. 195 contributions in total." /></picture>
-</div>
-</details>
 
-<details>
-<summary><b>2025</b> (156 contributions)</summary>
-<br/>
-<div align="center">
-<picture><img src="./assets/town-2025.svg" width="850" alt="3D town for 2025. 156 contributions in 2025. Longest streak: 3 days. 195 contributions in total." /></picture>
-</div>
-</details>
+<picture><img src="./assets/town.svg" width="850" alt="A 3D town showing my GitHub contributions. Each plot is one day, and taller buildings mean busier days." /></picture>
 
-<!-- town:end -->
+</div>
 
 <br/>
 

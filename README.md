@@ -22,11 +22,15 @@
 
 ## `$ ./contribution-town`
 
+<!-- town:start -->
+
 <div align="center">
 
 <picture><img src="./assets/town.svg" width="850" alt="A 3D town showing my GitHub contributions. Each plot is one day, and taller buildings mean busier days." /></picture>
 
 </div>
+
+<!-- town:end -->
 
 <br/>
 

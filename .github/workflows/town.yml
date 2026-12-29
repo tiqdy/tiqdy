@@ -2,7 +2,7 @@ name: Build contribution town
 
 on:
   schedule:
-    - cron: "23 17 * * *"   # 00:23 in Jakarta
+    - cron: "23 * * * *"   # every hour
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,7 +28,7 @@ jobs:
           TOWN_USER: ${{ github.repository_owner }}
       - name: Save it
         run: |
-          git add assets/town.svg
+          git add -A assets README.md
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

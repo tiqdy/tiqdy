@@ -9,7 +9,7 @@
 
 </div>
 
-## `$ cat skills.deck`
+## `$ skills`
 
 <div align="center">
 
@@ -20,7 +20,7 @@
 
 </div>
 
-## `$ ./contribution-town`
+## `$ activity`
 
 <div align="center">
 

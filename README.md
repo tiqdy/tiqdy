@@ -20,11 +20,11 @@
 
 </div>
 
-## `$ ./dodge-the-deck`
+## `$ ./contribution-town`
 
 <div align="center">
 
-<a href="https://tiqdy.github.io/tiqdy/"><img src="./assets/game.svg" width="808" alt="Play Dodge the Deck, a maze game where a cursor collects bits while four card suits chase it" /></a>
+<picture><img src="./assets/town.svg" width="850" alt="A 3D town showing my GitHub contributions. Each plot is one day, and taller buildings mean busier days." /></picture>
 
 </div>
 
